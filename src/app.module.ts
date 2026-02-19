@@ -27,8 +27,7 @@ import { Reporte } from './reporte.entity';
         password: config.get<string>('MYSQL_PASSWORD'),
         database: config.get<string>('MYSQL_DATABASE'),
         entities: [User, Producto],             
-        synchronize:true, 
-        /*config.get<string>('NODE_ENV') === 'development', // Solo true en dev*/
+        synchronize: config.get<string>('NODE_ENV') === 'development', // Solo true en dev*/
         logging: true,
       }),
     }),
@@ -45,8 +44,7 @@ import { Reporte } from './reporte.entity';
         password: config.get<string>('POSTGRES_PASSWORD'),
         database: config.get<string>('POSTGRES_DB'),
         entities: [Reporte],             
-        synchronize:true, 
-        /*config.get<string>('NODE_ENV') === 'development',*/
+        synchronize:config.get<string>('NODE_ENV') === 'development',
         logging: true,
       }),
     }),
