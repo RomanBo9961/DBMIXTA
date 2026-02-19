@@ -32,3 +32,9 @@
 **/dist
 LICENSE
 README.md
+node_modules
+dist
+data
+.git
+.env*
+

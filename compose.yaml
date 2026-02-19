@@ -4,10 +4,12 @@ services:
       context: .
     ports:
       - "3000:3000"
+    env_file:
+      - .env.${NODE_ENV:-development}
     environment:
-      - NODE_ENV=development
-      - MYSQL_HOST=db_mysql
-      - POSTGRES_HOST=db_postgres
+      - NODE_ENV=${NODE_ENV:-development}
+      - MYSQL_HOST
+      - POSTGRES_HOST
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules

@@ -1,0 +1,21 @@
+# ETAPA 1: Construcción
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# ETAPA 2: Ejecución Real
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/package*.json ./
+# Instalamos solo lo necesario para correr, nada de carpetas src o CLI
+RUN npm install --only=production
+
+# El puerto que definimos para tu 3er entorno
+EXPOSE 3001
+
+# Ejecutamos el código compilado, mucho más estable y rápido
+CMD ["node", "dist/main"]
